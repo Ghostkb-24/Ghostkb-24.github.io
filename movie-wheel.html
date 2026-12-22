@@ -1,0 +1,1755 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f6f2e9"><title>今晚看哪部？电影转盘</title><style>
+:root{--ink:#202c3a;--muted:#718091;--cream:#f6f2e9;--paper:#fffdf8;--blue:#4277d5;--coral:#ee795e;--line:#e7dfd0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% -5%,#fff8dd 0,transparent 42%),var(--cream);color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}.wrap{width:min(100%,1020px);margin:auto;padding:20px 20px 44px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-weight:850;font-size:15px}.pill{color:#a86937;background:#fff1d2;border:1px solid #f3dfb8;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}.hero{text-align:center;margin:0 auto 20px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.13em;color:#bf7650}.hero h1{font-size:clamp(29px,7vw,48px);line-height:1.12;margin:9px 0 8px;letter-spacing:-.045em}.hero p{margin:0;color:var(--muted);font-size:14px}.modes{display:flex;justify-content:center;gap:8px;margin:21px auto 15px}.mode{border:1px solid var(--line);background:#fffaf0;color:#6f7b85;border-radius:99px;padding:10px 15px;font:700 13px inherit;cursor:pointer}.mode.active{background:var(--ink);border-color:var(--ink);color:white}.stage{position:relative;width:min(82vw,400px);aspect-ratio:1;margin:0 auto 8px;display:grid;place-items:center}.wheel{width:100%;height:100%;border-radius:50%;position:relative;border:9px solid var(--paper);box-shadow:0 18px 45px #31404d25,0 0 0 2px #e5daca;transition:transform 5.2s cubic-bezier(.12,.78,.15,1);overflow:hidden;background:conic-gradient(#f2ad70 0deg 30deg,#88b4e8 30deg 60deg,#f4cf71 60deg 90deg,#85c9b0 90deg 120deg,#ed9280 120deg 150deg,#b39adc 150deg 180deg,#f2ad70 180deg 210deg,#88b4e8 210deg 240deg,#f4cf71 240deg 270deg,#85c9b0 270deg 300deg,#ed9280 300deg 330deg,#b39adc 330deg 360deg)}.wheel:before{content:"";position:absolute;inset:17%;border-radius:50%;background:repeating-conic-gradient(from 1deg,#ffffff29 0 1deg,transparent 1deg 30deg)}.hub{position:absolute;width:86px;height:86px;border-radius:50%;background:var(--paper);border:7px solid #f3e8d4;z-index:2;display:grid;place-items:center;font-size:31px;box-shadow:0 5px 15px #22334421}.pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:35px solid #df654e;filter:drop-shadow(0 3px 2px #52372a38)}.wheeltext{position:absolute;z-index:1;top:21%;left:50%;transform:translateX(-50%);font-weight:850;font-size:13px;white-space:nowrap;color:#263445}.spin{display:block;margin:5px auto 18px;border:0;background:var(--coral);color:white;border-radius:99px;padding:14px 32px;font-weight:850;font-size:16px;box-shadow:0 7px 0 #ca604d,0 12px 20px #b64e3b25;cursor:pointer}.spin:disabled{opacity:.6;cursor:wait}.result{display:none;max-width:520px;margin:0 auto 18px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-align:center;box-shadow:0 9px 25px #2737470e}.result.show{display:block;animation:pop .35s ease}.result .label{color:#b77842;font-size:11px;font-weight:850;letter-spacing:.1em}.result h2{font-size:25px;margin:6px 0 4px}.result p{margin:5px;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;justify-content:center;margin-top:13px}.smallbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:750;cursor:pointer}.layout{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;margin-top:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.card h3{margin:0;font-size:15px}.count{font-size:11px;color:var(--muted);background:#f2eee6;padding:5px 9px;border-radius:99px}.tips{display:grid;gap:10px}.tip{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:#f7f4ed}.emoji{font-size:19px}.tip b{display:block;font-size:13px;margin-bottom:3px}.tip span{display:block;color:var(--muted);font-size:11px;line-height:1.5}.filters{display:flex;gap:7px;overflow:auto;padding-bottom:9px;scrollbar-width:none}.filter{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 10px;font:700 11px inherit;color:#6b7886;cursor:pointer}.filter.active{background:#e9f0fb;color:#3767b7;border-color:#c9d9f1}.search{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:13px;outline:none;margin:3px 0 10px;background:white}.list{max-height:270px;overflow:auto;display:grid;gap:6px}.movie{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;background:#faf8f3}.num{width:22px;height:22px;border-radius:7px;background:#eee8dc;color:#7b776b;display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}.movie strong{font-size:12px}.movie small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.empty{text-align:center;color:var(--muted);padding:20px;font-size:12px}.footer{text-align:center;color:#8b918f;font-size:11px;margin-top:18px}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.confetti i{position:absolute;width:8px;height:13px;border-radius:2px;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}@media(max-width:680px){.wrap{padding:14px 14px 35px}.top{margin-bottom:17px}.hero p{max-width:300px;margin:auto;line-height:1.6}.modes{margin-top:17px}.mode{padding:10px 12px;font-size:12px}.stage{width:min(79vw,350px)}.hub{width:73px;height:73px;font-size:26px}.layout{grid-template-columns:1fr}.tips{grid-template-columns:1fr 1fr}.card{padding:15px}.list{max-height:230px}.result h2{font-size:22px}}
+</style></head><body><main class="wrap"><div class="top"><div class="brand">🍿 今晚看片指南</div><div class="pill">250 部精选片单</div></div><header class="hero"><div class="eyebrow">MOVIE PICKER</div><h1>今晚看哪部？</h1><p>选个心情，转一下，让电影替你做决定。</p></header><div class="modes"><button class="mode active" data-mode="all">🎲 都可以</button><button class="mode" data-mode="easy">☁️ 轻松随看</button><button class="mode" data-mode="epic">🚀 闲暇充足·精彩一点</button></div><div class="stage"><div class="pointer"></div><div class="wheel" id="wheel"></div><div class="hub">🎬</div><div class="wheeltext">好片转出来</div></div><button class="spin" id="spin">转起来，选一部！</button><section class="result" id="result"></section><div class="layout"><section class="card"><div class="cardhead"><h3>怎么选？</h3><span class="count">按心情来</span></div><div class="tips"><div class="tip"><div class="emoji">☁️</div><div><b>轻松随看</b><span>喜剧、动画、歌舞和温暖故事，适合想放松的时候。</span></div></div><div class="tip"><div class="emoji">🚀</div><div><b>闲暇充足</b><span>冒险、奇幻、动作与科幻，剧情更抓人，适合完整看进去。</span></div></div></div></section><section class="card"><div class="cardhead"><h3>片单一览</h3><span class="count" id="listCount">250 部</span></div><div class="filters"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="easy">轻松随看</button><button class="filter" data-filter="epic">闲暇充足</button></div><input class="search" id="search" placeholder="🔎 搜电影名" autocomplete="off"><div class="list" id="list"></div></section></div><div class="footer">仅作观影灵感推荐 · 每次转动随机抽选</div></main><div id="confetti" class="confetti"></div><script>const movies = [
+  {
+    "title": "帕丁顿熊2",
+    "year": "2017",
+    "genre": "喜剧冒险",
+    "reason": "温暖幽默，轻松好入口",
+    "tier": "easy"
+  },
+  {
+    "title": "帕丁顿熊",
+    "year": "2014",
+    "genre": "喜剧冒险",
+    "reason": "善良小熊闹出可爱笑料",
+    "tier": "easy"
+  },
+  {
+    "title": "帕丁顿熊3：秘鲁大冒险",
+    "year": "2024",
+    "genre": "喜剧冒险",
+    "reason": "明亮的家庭丛林冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "博物馆奇妙夜",
+    "year": "2006",
+    "genre": "喜剧奇幻",
+    "reason": "博物馆夜里热闹复活",
+    "tier": "easy"
+  },
+  {
+    "title": "博物馆奇妙夜2",
+    "year": "2009",
+    "genre": "喜剧奇幻",
+    "reason": "更大规模的奇幻闹剧",
+    "tier": "easy"
+  },
+  {
+    "title": "博物馆奇妙夜3",
+    "year": "2014",
+    "genre": "喜剧奇幻",
+    "reason": "轻松的环球博物馆冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "朱诺",
+    "year": "2007",
+    "genre": "喜剧",
+    "reason": "机灵俏皮的青春喜剧",
+    "tier": "easy"
+  },
+  {
+    "title": "阳光小美女",
+    "year": "2006",
+    "genre": "喜剧公路",
+    "reason": "古怪一家人的暖心旅程",
+    "tier": "easy"
+  },
+  {
+    "title": "冒牌天神",
+    "year": "2003",
+    "genre": "喜剧奇幻",
+    "reason": "普通人突然获得神力",
+    "tier": "easy"
+  },
+  {
+    "title": "憨豆特工",
+    "year": "2003",
+    "genre": "喜剧动作",
+    "reason": "笨拙特工的任务乌龙",
+    "tier": "easy"
+  },
+  {
+    "title": "憨豆特工2",
+    "year": "2011",
+    "genre": "喜剧动作",
+    "reason": "更多夸张动作喜剧",
+    "tier": "easy"
+  },
+  {
+    "title": "憨豆特工3",
+    "year": "2018",
+    "genre": "喜剧动作",
+    "reason": "经典特工笑料回归",
+    "tier": "easy"
+  },
+  {
+    "title": "神偷奶爸",
+    "year": "2010",
+    "genre": "动画喜剧",
+    "reason": "坏蛋与小女孩的反差萌",
+    "tier": "easy"
+  },
+  {
+    "title": "神偷奶爸2",
+    "year": "2013",
+    "genre": "动画喜剧",
+    "reason": "小黄人继续捣蛋",
+    "tier": "easy"
+  },
+  {
+    "title": "神偷奶爸3",
+    "year": "2017",
+    "genre": "动画喜剧",
+    "reason": "家庭与反派笑料不断",
+    "tier": "easy"
+  },
+  {
+    "title": "小黄人大眼萌",
+    "year": "2015",
+    "genre": "动画喜剧",
+    "reason": "小黄人独立搞笑冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "小黄人大眼萌：神偷奶爸前传",
+    "year": "2022",
+    "genre": "动画喜剧",
+    "reason": "复古风小黄人闹剧",
+    "tier": "easy"
+  },
+  {
+    "title": "欢乐好声音",
+    "year": "2016",
+    "genre": "动画音乐",
+    "reason": "动物选秀歌声与欢乐",
+    "tier": "easy"
+  },
+  {
+    "title": "欢乐好声音2",
+    "year": "2021",
+    "genre": "动画音乐",
+    "reason": "舞台升级歌曲更热闹",
+    "tier": "easy"
+  },
+  {
+    "title": "超级马力欧兄弟大电影",
+    "year": "2023",
+    "genre": "动画冒险",
+    "reason": "游戏世界轻快大冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "乐高大电影",
+    "year": "2014",
+    "genre": "动画喜剧",
+    "reason": "脑洞十足的积木世界",
+    "tier": "easy"
+  },
+  {
+    "title": "乐高蝙蝠侠大电影",
+    "year": "2017",
+    "genre": "动画喜剧",
+    "reason": "嘴硬蝙蝠侠的家庭笑料",
+    "tier": "easy"
+  },
+  {
+    "title": "穿靴子的猫",
+    "year": "2011",
+    "genre": "动画冒险",
+    "reason": "猫剑客的潇洒冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "穿靴子的猫2",
+    "year": "2022",
+    "genre": "动画冒险",
+    "reason": "节奏精彩有趣的童话",
+    "tier": "easy"
+  },
+  {
+    "title": "功夫熊猫",
+    "year": "2008",
+    "genre": "动画动作",
+    "reason": "熊猫学功夫热闹好笑",
+    "tier": "easy"
+  },
+  {
+    "title": "功夫熊猫2",
+    "year": "2011",
+    "genre": "动画动作",
+    "reason": "动作喜剧与成长故事",
+    "tier": "easy"
+  },
+  {
+    "title": "功夫熊猫3",
+    "year": "2016",
+    "genre": "动画动作",
+    "reason": "熊猫村欢乐集结",
+    "tier": "easy"
+  },
+  {
+    "title": "功夫熊猫4",
+    "year": "2024",
+    "genre": "动画动作",
+    "reason": "轻松明快的新任交接",
+    "tier": "easy"
+  },
+  {
+    "title": "马达加斯加",
+    "year": "2005",
+    "genre": "动画喜剧",
+    "reason": "动物朋友的逃岛大乱斗",
+    "tier": "easy"
+  },
+  {
+    "title": "马达加斯加2",
+    "year": "2008",
+    "genre": "动画喜剧",
+    "reason": "动物回乡记笑料密集",
+    "tier": "easy"
+  },
+  {
+    "title": "马达加斯加3",
+    "year": "2012",
+    "genre": "动画冒险",
+    "reason": "马戏团欧洲巡游",
+    "tier": "easy"
+  },
+  {
+    "title": "疯狂原始人",
+    "year": "2013",
+    "genre": "动画冒险",
+    "reason": "原始家庭遇上新世界",
+    "tier": "easy"
+  },
+  {
+    "title": "疯狂原始人2",
+    "year": "2020",
+    "genre": "动画冒险",
+    "reason": "两家人碰撞出更多笑点",
+    "tier": "easy"
+  },
+  {
+    "title": "疯狂动物城",
+    "year": "2016",
+    "genre": "动画喜剧",
+    "reason": "动物都市搭档破案",
+    "tier": "easy"
+  },
+  {
+    "title": "海洋奇缘",
+    "year": "2016",
+    "genre": "动画冒险",
+    "reason": "海岛歌舞与勇敢航行",
+    "tier": "easy"
+  },
+  {
+    "title": "寻梦环游记",
+    "year": "2017",
+    "genre": "动画奇幻",
+    "reason": "色彩斑斓的音乐奇旅",
+    "tier": "easy"
+  },
+  {
+    "title": "飞屋环游记",
+    "year": "2009",
+    "genre": "动画冒险",
+    "reason": "气球屋开启暖心旅程",
+    "tier": "easy"
+  },
+  {
+    "title": "料理鼠王",
+    "year": "2007",
+    "genre": "动画喜剧",
+    "reason": "小老鼠追寻厨师梦想",
+    "tier": "easy"
+  },
+  {
+    "title": "怪兽电力公司",
+    "year": "2001",
+    "genre": "动画喜剧",
+    "reason": "怪兽世界的可爱反转",
+    "tier": "easy"
+  },
+  {
+    "title": "怪兽大学",
+    "year": "2013",
+    "genre": "动画喜剧",
+    "reason": "大学时期的怪兽搭档",
+    "tier": "easy"
+  },
+  {
+    "title": "超人总动员",
+    "year": "2004",
+    "genre": "动画动作",
+    "reason": "超能一家人的搞笑任务",
+    "tier": "easy"
+  },
+  {
+    "title": "超人总动员2",
+    "year": "2018",
+    "genre": "动画动作",
+    "reason": "全家再度并肩出动",
+    "tier": "easy"
+  },
+  {
+    "title": "汽车总动员",
+    "year": "2006",
+    "genre": "动画喜剧",
+    "reason": "赛车小镇的温暖友情",
+    "tier": "easy"
+  },
+  {
+    "title": "汽车总动员2",
+    "year": "2011",
+    "genre": "动画冒险",
+    "reason": "赛车手卷入国际间谍任务",
+    "tier": "easy"
+  },
+  {
+    "title": "汽车总动员3",
+    "year": "2017",
+    "genre": "动画运动",
+    "reason": "赛道新老交替的热血故事",
+    "tier": "easy"
+  },
+  {
+    "title": "玩具总动员",
+    "year": "1995",
+    "genre": "动画喜剧",
+    "reason": "玩具伙伴的经典冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "玩具总动员2",
+    "year": "1999",
+    "genre": "动画喜剧",
+    "reason": "玩具友情继续出发",
+    "tier": "easy"
+  },
+  {
+    "title": "玩具总动员3",
+    "year": "2010",
+    "genre": "动画冒险",
+    "reason": "玩具们面临新旅程",
+    "tier": "easy"
+  },
+  {
+    "title": "玩具总动员4",
+    "year": "2019",
+    "genre": "动画冒险",
+    "reason": "寻找自我与新伙伴",
+    "tier": "easy"
+  },
+  {
+    "title": "海底总动员",
+    "year": "2003",
+    "genre": "动画冒险",
+    "reason": "父子穿越海洋寻亲",
+    "tier": "easy"
+  },
+  {
+    "title": "海底总动员2：多莉去哪儿",
+    "year": "2016",
+    "genre": "动画冒险",
+    "reason": "健忘多莉寻找家人",
+    "tier": "easy"
+  },
+  {
+    "title": "头脑特工队",
+    "year": "2015",
+    "genre": "动画喜剧",
+    "reason": "脑内情绪开会的奇想",
+    "tier": "easy"
+  },
+  {
+    "title": "头脑特工队2",
+    "year": "2024",
+    "genre": "动画喜剧",
+    "reason": "青春期情绪带来新混乱",
+    "tier": "easy"
+  },
+  {
+    "title": "寻龙传说",
+    "year": "2021",
+    "genre": "动画奇幻",
+    "reason": "东南亚灵感的寻龙之旅",
+    "tier": "easy"
+  },
+  {
+    "title": "魔法满屋",
+    "year": "2021",
+    "genre": "动画音乐",
+    "reason": "神奇家族的歌舞故事",
+    "tier": "easy"
+  },
+  {
+    "title": "疯狂元素城",
+    "year": "2023",
+    "genre": "动画奇幻",
+    "reason": "火与水的都市浪漫喜剧",
+    "tier": "easy"
+  },
+  {
+    "title": "青春变形记",
+    "year": "2022",
+    "genre": "动画喜剧",
+    "reason": "少女变熊猫的成长笑料",
+    "tier": "easy"
+  },
+  {
+    "title": "坏蛋联盟",
+    "year": "2022",
+    "genre": "动画喜剧",
+    "reason": "窃贼团队努力改邪归正",
+    "tier": "easy"
+  },
+  {
+    "title": "坏蛋联盟2",
+    "year": "2025",
+    "genre": "动画喜剧",
+    "reason": "坏蛋团队再出新任务",
+    "tier": "easy"
+  },
+  {
+    "title": "荒野机器人",
+    "year": "2024",
+    "genre": "动画冒险",
+    "reason": "机器人荒岛求生与友情",
+    "tier": "easy"
+  },
+  {
+    "title": "超级无敌掌门狗：企鹅的复仇",
+    "year": "2024",
+    "genre": "动画喜剧",
+    "reason": "黏土搭档的经典乌龙",
+    "tier": "easy"
+  },
+  {
+    "title": "超级无敌掌门狗：人兔的诅咒",
+    "year": "2005",
+    "genre": "动画喜剧",
+    "reason": "发明家与兔子大闹小镇",
+    "tier": "easy"
+  },
+  {
+    "title": "小羊肖恩大电影",
+    "year": "2015",
+    "genre": "动画喜剧",
+    "reason": "几乎无对白的默剧冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "小羊肖恩：农夫的 llamas",
+    "year": "2019",
+    "genre": "动画喜剧",
+    "reason": "农场伙伴闯进大城市",
+    "tier": "easy"
+  },
+  {
+    "title": "天降美食",
+    "year": "2009",
+    "genre": "动画喜剧",
+    "reason": "食物从天而降的灾难笑剧",
+    "tier": "easy"
+  },
+  {
+    "title": "天降美食2",
+    "year": "2013",
+    "genre": "动画喜剧",
+    "reason": "食物生物继续大冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "精灵旅社",
+    "year": "2012",
+    "genre": "动画喜剧",
+    "reason": "怪物旅馆的家庭乌龙",
+    "tier": "easy"
+  },
+  {
+    "title": "精灵旅社2",
+    "year": "2015",
+    "genre": "动画喜剧",
+    "reason": "吸血鬼爷爷努力带娃",
+    "tier": "easy"
+  },
+  {
+    "title": "精灵旅社3：疯狂假期",
+    "year": "2018",
+    "genre": "动画喜剧",
+    "reason": "怪物邮轮度假闹剧",
+    "tier": "easy"
+  },
+  {
+    "title": "宝贝老板",
+    "year": "2017",
+    "genre": "动画喜剧",
+    "reason": "西装婴儿争夺家庭关注",
+    "tier": "easy"
+  },
+  {
+    "title": "宝贝老板2：家族企业",
+    "year": "2021",
+    "genre": "动画喜剧",
+    "reason": "兄弟搭档再度出任务",
+    "tier": "easy"
+  },
+  {
+    "title": "超级大坏蛋",
+    "year": "2010",
+    "genre": "动画喜剧",
+    "reason": "反派失去对手后的烦恼",
+    "tier": "easy"
+  },
+  {
+    "title": "加菲猫",
+    "year": "2004",
+    "genre": "喜剧",
+    "reason": "懒猫被迫开始冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "加菲猫：家族追杀令",
+    "year": "2024",
+    "genre": "动画喜剧",
+    "reason": "加菲猫与父亲意外重逢",
+    "tier": "easy"
+  },
+  {
+    "title": "小鬼当家",
+    "year": "1990",
+    "genre": "喜剧",
+    "reason": "孩子独自在家智斗笨贼",
+    "tier": "easy"
+  },
+  {
+    "title": "小鬼当家2：迷失纽约",
+    "year": "1992",
+    "genre": "喜剧",
+    "reason": "纽约圣诞城市大冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "公主日记",
+    "year": "2001",
+    "genre": "喜剧爱情",
+    "reason": "普通女孩意外成为公主",
+    "tier": "easy"
+  },
+  {
+    "title": "公主日记2：皇家订婚",
+    "year": "2004",
+    "genre": "喜剧爱情",
+    "reason": "公主面临王室新挑战",
+    "tier": "easy"
+  },
+  {
+    "title": "辣妈辣妹",
+    "year": "2003",
+    "genre": "喜剧奇幻",
+    "reason": "母女身体互换的爆笑周末",
+    "tier": "easy"
+  },
+  {
+    "title": "倒霉爱神",
+    "year": "2006",
+    "genre": "喜剧奇幻",
+    "reason": "好运气突然互换",
+    "tier": "easy"
+  },
+  {
+    "title": "魔法保姆麦克菲",
+    "year": "2005",
+    "genre": "喜剧奇幻",
+    "reason": "神奇保姆收拾淘气孩子",
+    "tier": "easy"
+  },
+  {
+    "title": "魔法保姆麦克菲2",
+    "year": "2010",
+    "genre": "喜剧奇幻",
+    "reason": "乡村农场孩子们的奇遇",
+    "tier": "easy"
+  },
+  {
+    "title": "圣诞精灵",
+    "year": "2003",
+    "genre": "喜剧奇幻",
+    "reason": "北极精灵闯入成人世界",
+    "tier": "easy"
+  },
+  {
+    "title": "初恋50次",
+    "year": "2004",
+    "genre": "喜剧爱情",
+    "reason": "每天重新开始的浪漫",
+    "tier": "easy"
+  },
+  {
+    "title": "律政俏佳人",
+    "year": "2001",
+    "genre": "喜剧",
+    "reason": "时尚女孩闯进法学院",
+    "tier": "easy"
+  },
+  {
+    "title": "律政俏佳人2",
+    "year": "2003",
+    "genre": "喜剧",
+    "reason": "聪明自信地为动物发声",
+    "tier": "easy"
+  },
+  {
+    "title": "足球尤物",
+    "year": "2006",
+    "genre": "喜剧运动",
+    "reason": "校园身份误会喜剧",
+    "tier": "easy"
+  },
+  {
+    "title": "发胶",
+    "year": "2007",
+    "genre": "歌舞喜剧",
+    "reason": "复古歌舞与自信成长",
+    "tier": "easy"
+  },
+  {
+    "title": "妈妈咪呀！",
+    "year": "2008",
+    "genre": "歌舞喜剧",
+    "reason": "希腊海岛上的ABBA歌舞",
+    "tier": "easy"
+  },
+  {
+    "title": "妈妈咪呀！回来了",
+    "year": "2018",
+    "genre": "歌舞喜剧",
+    "reason": "旧日回忆与海岛音乐",
+    "tier": "easy"
+  },
+  {
+    "title": "初恋这件小事",
+    "year": "2010",
+    "genre": "喜剧爱情",
+    "reason": "校园暗恋与轻松成长",
+    "tier": "easy"
+  },
+  {
+    "title": "真爱至上",
+    "year": "2003",
+    "genre": "喜剧爱情",
+    "reason": "多段温暖圣诞故事",
+    "tier": "easy"
+  },
+  {
+    "title": "诺丁山",
+    "year": "1999",
+    "genre": "喜剧爱情",
+    "reason": "书店老板遇见电影明星",
+    "tier": "easy"
+  },
+  {
+    "title": "BJ单身日记",
+    "year": "2001",
+    "genre": "喜剧爱情",
+    "reason": "笨拙可爱的都市恋爱",
+    "tier": "easy"
+  },
+  {
+    "title": "BJ单身日记2",
+    "year": "2004",
+    "genre": "喜剧爱情",
+    "reason": "恋爱中的甜蜜烦恼",
+    "tier": "easy"
+  },
+  {
+    "title": "电子情书",
+    "year": "1998",
+    "genre": "喜剧爱情",
+    "reason": "网络相识的浪漫故事",
+    "tier": "easy"
+  },
+  {
+    "title": "西雅图夜未眠",
+    "year": "1993",
+    "genre": "喜剧爱情",
+    "reason": "电台邂逅与命运巧合",
+    "tier": "easy"
+  },
+  {
+    "title": "曼哈顿女佣",
+    "year": "2002",
+    "genre": "喜剧爱情",
+    "reason": "身份误会带来的浪漫",
+    "tier": "easy"
+  },
+  {
+    "title": "公主新娘",
+    "year": "1987",
+    "genre": "奇幻喜剧",
+    "reason": "童话冒险与机智对白",
+    "tier": "easy"
+  },
+  {
+    "title": "怪物史瑞克",
+    "year": "2001",
+    "genre": "动画喜剧",
+    "reason": "反套路童话笑料",
+    "tier": "easy"
+  },
+  {
+    "title": "怪物史瑞克2",
+    "year": "2004",
+    "genre": "动画喜剧",
+    "reason": "王室拜访闹出新故事",
+    "tier": "easy"
+  },
+  {
+    "title": "怪物史瑞克3",
+    "year": "2007",
+    "genre": "动画喜剧",
+    "reason": "史瑞克意外准备当国王",
+    "tier": "easy"
+  },
+  {
+    "title": "怪物史瑞克4",
+    "year": "2010",
+    "genre": "动画喜剧",
+    "reason": "平行童话世界大冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "马达加斯加的企鹅",
+    "year": "2014",
+    "genre": "动画喜剧",
+    "reason": "特工企鹅执行秘密任务",
+    "tier": "easy"
+  },
+  {
+    "title": "里约大冒险",
+    "year": "2011",
+    "genre": "动画冒险",
+    "reason": "巴西热带鸟类欢快旅程",
+    "tier": "easy"
+  },
+  {
+    "title": "里约大冒险2",
+    "year": "2014",
+    "genre": "动画冒险",
+    "reason": "鸟儿一家深入亚马逊",
+    "tier": "easy"
+  },
+  {
+    "title": "冰川时代",
+    "year": "2002",
+    "genre": "动画喜剧",
+    "reason": "动物伙伴踏上迁徙之旅",
+    "tier": "easy"
+  },
+  {
+    "title": "冰川时代2",
+    "year": "2006",
+    "genre": "动画喜剧",
+    "reason": "融冰危机与伙伴互助",
+    "tier": "easy"
+  },
+  {
+    "title": "冰川时代3：恐龙的黎明",
+    "year": "2009",
+    "genre": "动画冒险",
+    "reason": "地下恐龙世界奇遇",
+    "tier": "easy"
+  },
+  {
+    "title": "冰川时代4：大陆漂移",
+    "year": "2012",
+    "genre": "动画冒险",
+    "reason": "大陆分裂后的漂流冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "冰川时代5：星际碰撞",
+    "year": "2016",
+    "genre": "动画喜剧",
+    "reason": "小松鼠引发宇宙意外",
+    "tier": "easy"
+  },
+  {
+    "title": "疯狂农庄",
+    "year": "2006",
+    "genre": "动画喜剧",
+    "reason": "农场动物夜间大冒险",
+    "tier": "easy"
+  },
+  {
+    "title": "篱笆墙外",
+    "year": "2006",
+    "genre": "动画喜剧",
+    "reason": "森林动物探索人类社区",
+    "tier": "easy"
+  },
+  {
+    "title": "别惹蚂蚁",
+    "year": "2006",
+    "genre": "动画奇幻",
+    "reason": "缩小后体验昆虫世界",
+    "tier": "easy"
+  },
+  {
+    "title": "闪电狗",
+    "year": "2008",
+    "genre": "动画冒险",
+    "reason": "明星狗狗踏上寻找主人之旅",
+    "tier": "easy"
+  },
+  {
+    "title": "公主与青蛙",
+    "year": "2009",
+    "genre": "动画奇幻",
+    "reason": "新奥尔良爵士乐童话",
+    "tier": "easy"
+  },
+  {
+    "title": "长发公主",
+    "year": "2010",
+    "genre": "动画冒险",
+    "reason": "长发公主离开高塔出发",
+    "tier": "easy"
+  },
+  {
+    "title": "无敌破坏王",
+    "year": "2012",
+    "genre": "动画喜剧",
+    "reason": "游戏反派寻找自己的位置",
+    "tier": "easy"
+  },
+  {
+    "title": "无敌破坏王2：大闹互联网",
+    "year": "2018",
+    "genre": "动画喜剧",
+    "reason": "游戏伙伴探索网络世界",
+    "tier": "easy"
+  },
+  {
+    "title": "超能陆战队",
+    "year": "2014",
+    "genre": "动画冒险",
+    "reason": "少年与暖心机器人大白",
+    "tier": "easy"
+  },
+  {
+    "title": "罗宾罗宾",
+    "year": "2021",
+    "genre": "动画喜剧",
+    "reason": "小鸟在老鼠家庭长大",
+    "tier": "easy"
+  },
+  {
+    "title": "小鸡快跑",
+    "year": "2000",
+    "genre": "动画喜剧",
+    "reason": "鸡群策划逃离农场",
+    "tier": "easy"
+  },
+  {
+    "title": "小鸡快跑2：鸡块新时代",
+    "year": "2023",
+    "genre": "动画喜剧",
+    "reason": "母女联手策划新逃脱",
+    "tier": "easy"
+  },
+  {
+    "title": "了不起的狐狸爸爸",
+    "year": "2009",
+    "genre": "动画喜剧",
+    "reason": "狐狸一家智斗农场主",
+    "tier": "easy"
+  },
+  {
+    "title": "犬之岛",
+    "year": "2018",
+    "genre": "动画冒险",
+    "reason": "少年寻找走失爱犬",
+    "tier": "easy"
+  },
+  {
+    "title": "飞天法宝",
+    "year": "1997",
+    "genre": "喜剧科幻",
+    "reason": "会飞汽车与校园发明",
+    "tier": "epic"
+  },
+  {
+    "title": "亲爱的，我把孩子缩小了",
+    "year": "1989",
+    "genre": "科幻喜剧",
+    "reason": "孩子们在自家后院求生",
+    "tier": "epic"
+  },
+  {
+    "title": "亲爱的，我把孩子放大了",
+    "year": "1992",
+    "genre": "科幻喜剧",
+    "reason": "实验失误导致巨大婴儿",
+    "tier": "epic"
+  },
+  {
+    "title": "精灵鼠小弟",
+    "year": "1999",
+    "genre": "奇幻喜剧",
+    "reason": "小老鼠融入人类家庭",
+    "tier": "epic"
+  },
+  {
+    "title": "精灵鼠小弟2",
+    "year": "2002",
+    "genre": "奇幻喜剧",
+    "reason": "小老鼠与鸟儿成为朋友",
+    "tier": "epic"
+  },
+  {
+    "title": "鳄鱼邓迪",
+    "year": "1986",
+    "genre": "喜剧冒险",
+    "reason": "澳洲冒险家来到纽约",
+    "tier": "epic"
+  },
+  {
+    "title": "鳄鱼邓迪2",
+    "year": "1988",
+    "genre": "喜剧冒险",
+    "reason": "冒险家保护家人远离麻烦",
+    "tier": "epic"
+  },
+  {
+    "title": "虎口脱险",
+    "year": "1966",
+    "genre": "喜剧冒险",
+    "reason": "法国喜剧经典逃亡之旅",
+    "tier": "epic"
+  },
+  {
+    "title": "我的个神啊",
+    "year": "2014",
+    "genre": "喜剧科幻",
+    "reason": "外星访客提出有趣问题",
+    "tier": "epic"
+  },
+  {
+    "title": "调音师",
+    "year": "2018",
+    "genre": "喜剧悬疑",
+    "reason": "钢琴家卷入意外奇案",
+    "tier": "epic"
+  },
+  {
+    "title": "鬼妈妈",
+    "year": "2009",
+    "genre": "动画奇幻",
+    "reason": "奇幻平行世界的冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "圣诞夜惊魂",
+    "year": "1993",
+    "genre": "动画奇幻",
+    "reason": "万圣节角色筹备圣诞",
+    "tier": "epic"
+  },
+  {
+    "title": "僵尸新娘",
+    "year": "2005",
+    "genre": "动画奇幻",
+    "reason": "古怪又浪漫的婚礼奇遇",
+    "tier": "epic"
+  },
+  {
+    "title": "科学怪狗",
+    "year": "2012",
+    "genre": "动画奇幻",
+    "reason": "男孩用科学让爱犬复活",
+    "tier": "epic"
+  },
+  {
+    "title": "布达佩斯大饭店",
+    "year": "2014",
+    "genre": "喜剧冒险",
+    "reason": "酒店礼宾的奇趣往事",
+    "tier": "epic"
+  },
+  {
+    "title": "欢乐满人间",
+    "year": "1964",
+    "genre": "歌舞奇幻",
+    "reason": "魔法保姆带来想象力",
+    "tier": "epic"
+  },
+  {
+    "title": "欢乐满人间2",
+    "year": "2018",
+    "genre": "歌舞奇幻",
+    "reason": "重返伦敦的彩色歌舞",
+    "tier": "epic"
+  },
+  {
+    "title": "查理和巧克力工厂",
+    "year": "2005",
+    "genre": "奇幻喜剧",
+    "reason": "糖果工厂里的奇妙规则",
+    "tier": "epic"
+  },
+  {
+    "title": "木偶奇遇记",
+    "year": "1940",
+    "genre": "动画奇幻",
+    "reason": "经典木偶童话",
+    "tier": "epic"
+  },
+  {
+    "title": "小飞侠彼得潘",
+    "year": "2003",
+    "genre": "奇幻冒险",
+    "reason": "飞往梦幻岛的童年冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "奇幻森林",
+    "year": "2016",
+    "genre": "奇幻冒险",
+    "reason": "丛林少年与动物伙伴",
+    "tier": "epic"
+  },
+  {
+    "title": "爱丽丝梦游仙境",
+    "year": "2010",
+    "genre": "奇幻冒险",
+    "reason": "掉进奇幻世界的视觉奇旅",
+    "tier": "epic"
+  },
+  {
+    "title": "爱丽丝镜中奇遇记",
+    "year": "2016",
+    "genre": "奇幻冒险",
+    "reason": "穿越时间回到奇境",
+    "tier": "epic"
+  },
+  {
+    "title": "大侦探福尔摩斯",
+    "year": "2009",
+    "genre": "动作冒险",
+    "reason": "机智搭档破解伦敦阴谋",
+    "tier": "epic"
+  },
+  {
+    "title": "大侦探福尔摩斯2：诡影游戏",
+    "year": "2011",
+    "genre": "动作冒险",
+    "reason": "搭档展开欧洲追逐战",
+    "tier": "epic"
+  },
+  {
+    "title": "特工佳丽",
+    "year": "2000",
+    "genre": "喜剧动作",
+    "reason": "卧底探员参加选美比赛",
+    "tier": "epic"
+  },
+  {
+    "title": "特工佳丽2：武力巾帼",
+    "year": "2005",
+    "genre": "喜剧动作",
+    "reason": "特工与搭档再度救人",
+    "tier": "epic"
+  },
+  {
+    "title": "尖峰时刻",
+    "year": "1998",
+    "genre": "动作喜剧",
+    "reason": "话多搭档跨文化破案",
+    "tier": "epic"
+  },
+  {
+    "title": "尖峰时刻2",
+    "year": "2001",
+    "genre": "动作喜剧",
+    "reason": "香港与洛杉矶双城办案",
+    "tier": "epic"
+  },
+  {
+    "title": "尖峰时刻3",
+    "year": "2007",
+    "genre": "动作喜剧",
+    "reason": "巴黎任务笑料升级",
+    "tier": "epic"
+  },
+  {
+    "title": "绝地战警",
+    "year": "1995",
+    "genre": "动作喜剧",
+    "reason": "迈阿密警探搭档出击",
+    "tier": "epic"
+  },
+  {
+    "title": "绝地战警2",
+    "year": "2003",
+    "genre": "动作喜剧",
+    "reason": "搭档追查城市毒品案",
+    "tier": "epic"
+  },
+  {
+    "title": "绝地战警：疾速追击",
+    "year": "2020",
+    "genre": "动作喜剧",
+    "reason": "老搭档应对新威胁",
+    "tier": "epic"
+  },
+  {
+    "title": "绝地战警：生死与共",
+    "year": "2024",
+    "genre": "动作喜剧",
+    "reason": "追逃与搭档笑料并进",
+    "tier": "epic"
+  },
+  {
+    "title": "白头神探",
+    "year": "1988",
+    "genre": "喜剧动作",
+    "reason": "一本正经的无厘头警探",
+    "tier": "epic"
+  },
+  {
+    "title": "白头神探2½：恐怖的气味",
+    "year": "1991",
+    "genre": "喜剧动作",
+    "reason": "警探继续荒诞破案",
+    "tier": "epic"
+  },
+  {
+    "title": "白头神探3：最后的耻辱",
+    "year": "1994",
+    "genre": "喜剧动作",
+    "reason": "婚礼与任务撞在一起",
+    "tier": "epic"
+  },
+  {
+    "title": "冒牌家庭",
+    "year": "2013",
+    "genre": "喜剧冒险",
+    "reason": "临时家庭一路闹笑话",
+    "tier": "epic"
+  },
+  {
+    "title": "游戏之夜",
+    "year": "2018",
+    "genre": "喜剧悬疑",
+    "reason": "桌游聚会变成真实追查",
+    "tier": "epic"
+  },
+  {
+    "title": "宿醉",
+    "year": "2009",
+    "genre": "喜剧冒险",
+    "reason": "醒来后寻找失踪新郎",
+    "tier": "epic"
+  },
+  {
+    "title": "宿醉2",
+    "year": "2011",
+    "genre": "喜剧冒险",
+    "reason": "朋友们在曼谷再度失控",
+    "tier": "epic"
+  },
+  {
+    "title": "宿醉3",
+    "year": "2013",
+    "genre": "喜剧冒险",
+    "reason": "老朋友卷入奇怪任务",
+    "tier": "epic"
+  },
+  {
+    "title": "我们是米勒",
+    "year": "2013",
+    "genre": "喜剧冒险",
+    "reason": "临时家庭伪装运货",
+    "tier": "epic"
+  },
+  {
+    "title": "辣手警花",
+    "year": "2013",
+    "genre": "动作喜剧",
+    "reason": "性格反差警探联手",
+    "tier": "epic"
+  },
+  {
+    "title": "土拨鼠之日",
+    "year": "1993",
+    "genre": "喜剧奇幻",
+    "reason": "重复一天的机智喜剧",
+    "tier": "epic"
+  },
+  {
+    "title": "回到未来",
+    "year": "1985",
+    "genre": "科幻喜剧",
+    "reason": "少年穿越回父母青春期",
+    "tier": "epic"
+  },
+  {
+    "title": "回到未来2",
+    "year": "1989",
+    "genre": "科幻冒险",
+    "reason": "未来与过去交错冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "回到未来3",
+    "year": "1990",
+    "genre": "科幻冒险",
+    "reason": "西部时代的时间旅行",
+    "tier": "epic"
+  },
+  {
+    "title": "大话王",
+    "year": "1997",
+    "genre": "喜剧奇幻",
+    "reason": "律师突然无法说谎",
+    "tier": "epic"
+  },
+  {
+    "title": "变相怪杰",
+    "year": "1994",
+    "genre": "喜剧奇幻",
+    "reason": "神奇面具释放夸张能量",
+    "tier": "epic"
+  },
+  {
+    "title": "怪医杜立德",
+    "year": "1998",
+    "genre": "喜剧奇幻",
+    "reason": "兽医突然听懂动物说话",
+    "tier": "epic"
+  },
+  {
+    "title": "怪医杜立德2",
+    "year": "2001",
+    "genre": "喜剧奇幻",
+    "reason": "与动物伙伴保护森林",
+    "tier": "epic"
+  },
+  {
+    "title": "我是谁",
+    "year": "1998",
+    "genre": "动作喜剧",
+    "reason": "成龙动作场面与身份谜团",
+    "tier": "epic"
+  },
+  {
+    "title": "警察故事",
+    "year": "1985",
+    "genre": "动作喜剧",
+    "reason": "成龙经典城市动作喜剧",
+    "tier": "epic"
+  },
+  {
+    "title": "警察故事续集",
+    "year": "1988",
+    "genre": "动作喜剧",
+    "reason": "爆破场面与警匪追逐",
+    "tier": "epic"
+  },
+  {
+    "title": "A计划",
+    "year": "1983",
+    "genre": "动作喜剧",
+    "reason": "海上警队的经典冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "A计划续集",
+    "year": "1987",
+    "genre": "动作喜剧",
+    "reason": "成龙继续智斗恶徒",
+    "tier": "epic"
+  },
+  {
+    "title": "红番区",
+    "year": "1995",
+    "genre": "动作喜剧",
+    "reason": "成龙闯入纽约街区",
+    "tier": "epic"
+  },
+  {
+    "title": "城市猎人",
+    "year": "1993",
+    "genre": "动作喜剧",
+    "reason": "漫画式都市冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "宝贝计划",
+    "year": "2006",
+    "genre": "动作喜剧",
+    "reason": "笨贼带娃笑闹不断",
+    "tier": "epic"
+  },
+  {
+    "title": "十二生肖",
+    "year": "2012",
+    "genre": "动作冒险",
+    "reason": "寻宝追逐与成龙动作场面",
+    "tier": "epic"
+  },
+  {
+    "title": "奇迹",
+    "year": "1989",
+    "genre": "动作喜剧",
+    "reason": "小人物误打误撞成大亨",
+    "tier": "epic"
+  },
+  {
+    "title": "双龙会",
+    "year": "1992",
+    "genre": "动作喜剧",
+    "reason": "双胞胎兄弟互换身份",
+    "tier": "epic"
+  },
+  {
+    "title": "玻璃樽",
+    "year": "1999",
+    "genre": "动作喜剧",
+    "reason": "海边邂逅带来浪漫闹剧",
+    "tier": "epic"
+  },
+  {
+    "title": "夏日福星",
+    "year": "1985",
+    "genre": "动作喜剧",
+    "reason": "好友组队保护证人",
+    "tier": "epic"
+  },
+  {
+    "title": "福星高照",
+    "year": "1985",
+    "genre": "动作喜剧",
+    "reason": "警察与好友们合作行动",
+    "tier": "epic"
+  },
+  {
+    "title": "最佳拍档",
+    "year": "1982",
+    "genre": "动作喜剧",
+    "reason": "侠盗与警探的香港经典",
+    "tier": "epic"
+  },
+  {
+    "title": "开心鬼",
+    "year": "1984",
+    "genre": "喜剧奇幻",
+    "reason": "校园女孩与调皮鬼同住",
+    "tier": "epic"
+  },
+  {
+    "title": "开心鬼放暑假",
+    "year": "1985",
+    "genre": "喜剧奇幻",
+    "reason": "老师带学生度过热闹假期",
+    "tier": "epic"
+  },
+  {
+    "title": "开心鬼撞鬼",
+    "year": "1986",
+    "genre": "喜剧奇幻",
+    "reason": "人鬼搭档解决麻烦",
+    "tier": "epic"
+  },
+  {
+    "title": "逃学威龙",
+    "year": "1991",
+    "genre": "喜剧动作",
+    "reason": "警察卧底校园笑料",
+    "tier": "epic"
+  },
+  {
+    "title": "逃学威龙2",
+    "year": "1992",
+    "genre": "喜剧动作",
+    "reason": "校园警探再度出任务",
+    "tier": "epic"
+  },
+  {
+    "title": "国产凌凌漆",
+    "year": "1994",
+    "genre": "喜剧动作",
+    "reason": "无厘头特工执行任务",
+    "tier": "epic"
+  },
+  {
+    "title": "破坏之王",
+    "year": "1994",
+    "genre": "喜剧动作",
+    "reason": "平凡青年练武追梦",
+    "tier": "epic"
+  },
+  {
+    "title": "功夫",
+    "year": "2004",
+    "genre": "动作喜剧",
+    "reason": "小人物闯进功夫世界",
+    "tier": "epic"
+  },
+  {
+    "title": "长江七号",
+    "year": "2008",
+    "genre": "科幻喜剧",
+    "reason": "父子与外星小伙伴",
+    "tier": "epic"
+  },
+  {
+    "title": "美人鱼",
+    "year": "2016",
+    "genre": "喜剧奇幻",
+    "reason": "环保主题与浪漫笑料",
+    "tier": "epic"
+  },
+  {
+    "title": "西游降魔篇",
+    "year": "2013",
+    "genre": "奇幻喜剧",
+    "reason": "降妖团队踏上冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "泰囧",
+    "year": "2012",
+    "genre": "喜剧冒险",
+    "reason": "异国旅程一路闹腾",
+    "tier": "epic"
+  },
+  {
+    "title": "港囧",
+    "year": "2015",
+    "genre": "喜剧冒险",
+    "reason": "中年旅程遇上旧日记忆",
+    "tier": "epic"
+  },
+  {
+    "title": "夏洛特烦恼",
+    "year": "2015",
+    "genre": "喜剧奇幻",
+    "reason": "回到青春后的荒诞人生",
+    "tier": "epic"
+  },
+  {
+    "title": "羞羞的铁拳",
+    "year": "2017",
+    "genre": "喜剧奇幻",
+    "reason": "拳手与记者身体互换",
+    "tier": "epic"
+  },
+  {
+    "title": "独行月球",
+    "year": "2022",
+    "genre": "科幻喜剧",
+    "reason": "月球独居与袋鼠伙伴",
+    "tier": "epic"
+  },
+  {
+    "title": "一点就到家",
+    "year": "2020",
+    "genre": "喜剧冒险",
+    "reason": "年轻人回乡创业的活力",
+    "tier": "epic"
+  },
+  {
+    "title": "你好，李焕英",
+    "year": "2021",
+    "genre": "喜剧奇幻",
+    "reason": "穿越回母亲年轻时代",
+    "tier": "epic"
+  },
+  {
+    "title": "唐人街探案",
+    "year": "2015",
+    "genre": "喜剧悬疑",
+    "reason": "喜剧搭档海外查案",
+    "tier": "epic"
+  },
+  {
+    "title": "唐人街探案2",
+    "year": "2018",
+    "genre": "喜剧悬疑",
+    "reason": "纽约竞赛式追查奇案",
+    "tier": "epic"
+  },
+  {
+    "title": "唐人街探案3",
+    "year": "2021",
+    "genre": "喜剧悬疑",
+    "reason": "东京探案团集结",
+    "tier": "epic"
+  },
+  {
+    "title": "封神第一部：朝歌风云",
+    "year": "2023",
+    "genre": "奇幻冒险",
+    "reason": "神话史诗与奇观场面",
+    "tier": "epic"
+  },
+  {
+    "title": "刺猬索尼克",
+    "year": "2020",
+    "genre": "动作喜剧",
+    "reason": "蓝色刺猬地球冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "刺猬索尼克2",
+    "year": "2022",
+    "genre": "动作喜剧",
+    "reason": "新伙伴加入游戏冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "刺猬索尼克3",
+    "year": "2024",
+    "genre": "动作喜剧",
+    "reason": "索尼克团队迎战新对手",
+    "tier": "epic"
+  },
+  {
+    "title": "大侦探皮卡丘",
+    "year": "2019",
+    "genre": "奇幻喜剧",
+    "reason": "宝可梦世界联手查案",
+    "tier": "epic"
+  },
+  {
+    "title": "龙与地下城：侠盗荣耀",
+    "year": "2023",
+    "genre": "奇幻冒险",
+    "reason": "欢乐团队奇幻闯关",
+    "tier": "epic"
+  },
+  {
+    "title": "失控玩家",
+    "year": "2021",
+    "genre": "科幻喜剧",
+    "reason": "游戏路人决定改写剧情",
+    "tier": "epic"
+  },
+  {
+    "title": "哥斯拉大战金刚",
+    "year": "2021",
+    "genre": "动作科幻",
+    "reason": "巨兽对决场面爽快",
+    "tier": "epic"
+  },
+  {
+    "title": "哥斯拉大战金刚2：帝国崛起",
+    "year": "2024",
+    "genre": "动作科幻",
+    "reason": "地下世界与巨兽联手",
+    "tier": "epic"
+  },
+  {
+    "title": "变形金刚",
+    "year": "2007",
+    "genre": "动作科幻",
+    "reason": "机器人大战与青春冒险",
+    "tier": "epic"
+  },
+  {
+    "title": "变形金刚：起源",
+    "year": "2024",
+    "genre": "动画科幻",
+    "reason": "机器人起源故事",
+    "tier": "epic"
+  },
+  {
+    "title": "侏罗纪世界",
+    "year": "2015",
+    "genre": "科幻冒险",
+    "reason": "恐龙乐园失控大逃生",
+    "tier": "epic"
+  },
+  {
+    "title": "侏罗纪世界2",
+    "year": "2018",
+    "genre": "科幻冒险",
+    "reason": "营救恐龙并逃离危机",
+    "tier": "epic"
+  },
+  {
+    "title": "侏罗纪世界3",
+    "year": "2022",
+    "genre": "科幻冒险",
+    "reason": "人类与恐龙共处新世界",
+    "tier": "epic"
+  },
+  {
+    "title": "国家宝藏",
+    "year": "2004",
+    "genre": "冒险悬疑",
+    "reason": "历史谜题与寻宝追逐",
+    "tier": "epic"
+  },
+  {
+    "title": "国家宝藏2：夺宝秘笈",
+    "year": "2007",
+    "genre": "冒险悬疑",
+    "reason": "跨国追寻历史宝藏",
+    "tier": "epic"
+  },
+  {
+    "title": "木乃伊",
+    "year": "1999",
+    "genre": "冒险奇幻",
+    "reason": "古墓冒险兼有幽默搭档",
+    "tier": "epic"
+  },
+  {
+    "title": "木乃伊归来",
+    "year": "2001",
+    "genre": "冒险奇幻",
+    "reason": "古埃及冒险扩大升级",
+    "tier": "epic"
+  },
+  {
+    "title": "木乃伊3：龙帝之墓",
+    "year": "2008",
+    "genre": "冒险奇幻",
+    "reason": "转战中国的奇幻探险",
+    "tier": "epic"
+  },
+  {
+    "title": "古墓丽影",
+    "year": "2001",
+    "genre": "动作冒险",
+    "reason": "劳拉开启遗迹探索",
+    "tier": "epic"
+  },
+  {
+    "title": "古墓丽影：生命的摇篮",
+    "year": "2003",
+    "genre": "动作冒险",
+    "reason": "全球遗迹与动作追逐",
+    "tier": "epic"
+  },
+  {
+    "title": "加勒比海盗：黑珍珠号的诅咒",
+    "year": "2003",
+    "genre": "冒险奇幻",
+    "reason": "海盗奇航与妙趣船长",
+    "tier": "epic"
+  },
+  {
+    "title": "加勒比海盗2：聚魂棺",
+    "year": "2006",
+    "genre": "冒险奇幻",
+    "reason": "海怪传说与海上逃亡",
+    "tier": "epic"
+  },
+  {
+    "title": "加勒比海盗3：世界的尽头",
+    "year": "2007",
+    "genre": "冒险奇幻",
+    "reason": "海盗联盟展开大决战",
+    "tier": "epic"
+  },
+  {
+    "title": "加勒比海盗4：惊涛怪浪",
+    "year": "2011",
+    "genre": "冒险奇幻",
+    "reason": "寻找不老泉的海上奇旅",
+    "tier": "epic"
+  },
+  {
+    "title": "加勒比海盗5：死无对证",
+    "year": "2017",
+    "genre": "冒险奇幻",
+    "reason": "海盗传承与海上追逐",
+    "tier": "epic"
+  },
+  {
+    "title": "夺宝奇兵：法柜奇兵",
+    "year": "1981",
+    "genre": "冒险动作",
+    "reason": "考古学家追寻失落圣物",
+    "tier": "epic"
+  },
+  {
+    "title": "夺宝奇兵2：魔宫传奇",
+    "year": "1984",
+    "genre": "冒险动作",
+    "reason": "逃离神秘地宫与矿车追逐",
+    "tier": "epic"
+  },
+  {
+    "title": "夺宝奇兵3：圣战奇兵",
+    "year": "1989",
+    "genre": "冒险动作",
+    "reason": "父子搭档寻找圣杯",
+    "tier": "epic"
+  },
+  {
+    "title": "夺宝奇兵4：水晶头骨王国",
+    "year": "2008",
+    "genre": "冒险科幻",
+    "reason": "丛林遗迹与神秘线索",
+    "tier": "epic"
+  },
+  {
+    "title": "夺宝奇兵5：命运转盘",
+    "year": "2023",
+    "genre": "冒险动作",
+    "reason": "老牌探险家追寻古代装置",
+    "tier": "epic"
+  },
+  {
+    "title": "疯狂麦克斯：狂暴之路",
+    "year": "2015",
+    "genre": "动作冒险",
+    "reason": "沙漠追逐与视觉奇观",
+    "tier": "epic"
+  },
+  {
+    "title": "明日边缘",
+    "year": "2014",
+    "genre": "科幻动作",
+    "reason": "循环时间中的战斗成长",
+    "tier": "epic"
+  },
+  {
+    "title": "头号玩家",
+    "year": "2018",
+    "genre": "科幻冒险",
+    "reason": "沉浸式游戏世界寻宝",
+    "tier": "epic"
+  },
+  {
+    "title": "火星救援",
+    "year": "2015",
+    "genre": "科幻冒险",
+    "reason": "宇航员在火星努力求生",
+    "tier": "epic"
+  },
+  {
+    "title": "银河护卫队",
+    "year": "2014",
+    "genre": "科幻喜剧",
+    "reason": "不靠谱团队拯救银河",
+    "tier": "epic"
+  },
+  {
+    "title": "银河护卫队2",
+    "year": "2017",
+    "genre": "科幻喜剧",
+    "reason": "太空伙伴与家庭冒险",
+    "tier": "epic"
+  }
+];const labels={easy:'☁️ 轻松随看',epic:'🚀 闲暇充足 · 精彩一点'};let mode='all',filter='all',busy=false,angle=0;const wheel=document.querySelector('#wheel'),spin=document.querySelector('#spin'),result=document.querySelector('#result');function pool(){return movies.filter(m=>mode==='all'||m.tier===mode)}function render(){let q=document.querySelector('#search').value.trim().toLowerCase();let shown=movies.filter(m=>(filter==='all'||m.tier===filter)&&(!q||m.title.toLowerCase().includes(q)||m.genre.toLowerCase().includes(q)));document.querySelector('#listCount').textContent=`${shown.length} 部`;document.querySelector('#list').innerHTML=shown.length?shown.map((m,i)=>`<div class="movie"><div class="num">${i+1}</div><div><strong>${m.title}</strong><small>${m.year} · ${m.genre} · ${labels[m.tier]}</small></div></div>`).join(''):'<div class="empty">没有找到这部电影</div>'}document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;filter=mode==='all'?'all':mode;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter));render()});document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;mode=filter;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));render()});document.querySelector('#search').oninput=render;spin.onclick=()=>{if(busy)return;busy=true;spin.disabled=true;spin.textContent='转盘正在挑选…';result.classList.remove('show');let p=pool(),m=p[Math.floor(Math.random()*p.length)],idx=movies.indexOf(m),sector=360/movies.length;angle+=360*6+(360-(idx*sector+sector/2));wheel.style.transform=`rotate(${angle}deg)`;setTimeout(()=>{busy=false;spin.disabled=false;spin.textContent='再转一次！';result.innerHTML=`<div class="label">今晚的电影是</div><h2>${m.title}</h2><p>${m.year} · ${m.genre} · ${labels[m.tier]}</p><p>${m.reason}</p><div class="actions"><button class="smallbtn" id="again">再抽一部</button><button class="smallbtn" id="copy">复制片名</button></div>`;result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'});document.querySelector('#again').onclick=()=>spin.click();document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(`${m.title} (${m.year})`);document.querySelector('#copy').textContent='已复制 ✓'}catch{document.querySelector('#copy').textContent=m.title}};confetti()},5100)};function confetti(){const c=document.querySelector('#confetti');c.innerHTML='';const colors=['#ee795e','#e9b44a','#4277d5','#85c9b0','#b39adc'];for(let i=0;i<48;i++){let e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.top=(-Math.random()*25)+'px';e.style.background=colors[i%colors.length];e.style.animationDelay=Math.random()*.5+'s';c.append(e)}setTimeout(()=>c.innerHTML='',2400)}render();
+</script></body></html>
